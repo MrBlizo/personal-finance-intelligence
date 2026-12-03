@@ -84,9 +84,6 @@ function NavDrawer({ path }: { path: string }) {
     </Link>);
   return (
     <aside className="nav-drawer">
-      <div className="nav-brand">
-        <span className="nav-brand-text">Personal Finance</span>
-      </div>
       <button type="button" className="fab" onClick={openQuickAdd}
         title={t("Add transaction")}>
         <span className="icon" aria-hidden>{I.add}</span>
@@ -191,7 +188,7 @@ export default function AppFrame({ children }: { children: ReactNode }) {
           accent={accent} onAccent={changeAccent}>
           <div className="frame">
             <NavDrawer path={path} />
-            <main className="main"><UpdateBanner />{children}</main>
+            <main className="main"><UpdateBanner /><div key={path} className="page-in">{children}</div></main>
           </div>
           {setup && <SetupAssistant base={setup.base} lang={lang}
             onLang={(l) => { setLang(l); put("/api/settings", { language: l }).catch(() => {}); }}

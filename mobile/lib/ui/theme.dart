@@ -32,6 +32,10 @@ ThemeData buildTheme(Color seed, Brightness brightness) {
   final base = ThemeData(colorScheme: scheme, useMaterial3: true);
   final text = base.textTheme;
   return base.copyWith(
+    // Screens fade and slide forward, like the pages of the Windows app.
+    pageTransitionsTheme: const PageTransitionsTheme(builders: {
+      TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+    }),
     scaffoldBackgroundColor: scheme.surface,
     extensions: [
       dark ? MoneyColors.dark : MoneyColors.light,

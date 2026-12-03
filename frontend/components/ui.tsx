@@ -12,6 +12,7 @@ import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { useT } from "@/lib/i18n";
 import { ThemeMenu } from "./Theme";
 import { CountUp } from "./CountUp";
+import { FitText } from "./FitText";
 
 export function useLoad<T>(fn: () => Promise<T>, deps: unknown[] = []) {
   const [data, setData] = useState<T | null>(null);
@@ -45,7 +46,7 @@ export function Banner({ kind = "info", title, children, onClose, action }: {
 }) {
   const t = useT();
   return (
-    <MessageBar intent={INTENT[kind]} className="banner" layout="multiline">
+    <MessageBar intent={INTENT[kind]} className={`banner banner-${kind}`} layout="multiline">
       <MessageBarBody>
         {title && <MessageBarTitle>{title}</MessageBarTitle>}
         {children}
@@ -81,7 +82,8 @@ export function Kpi({ label, value, sub, cls, tone }: {
   return (
     <div className={`card kpi${tone ? ` tone-${tone}` : ""}`}>
       <div className="kpi-label">{label}</div>
-      <div className={`kpi-value ${cls ?? ""}`}>{typeof value === "string" ? <CountUp value={value} /> : value}</div>
+      <div className={`kpi-value ${cls ?? ""}`}>{typeof value === "string"
+        ? <FitText text={value}><CountUp value={value} /></FitText> : value}</div>
       {sub !== undefined && <div className="kpi-sub">{sub}</div>}
     </div>
   );

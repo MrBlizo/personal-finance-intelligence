@@ -6,7 +6,8 @@ import {
   MenuTrigger, SpinButton, Tab, TabList,
 } from "@fluentui/react-components";
 import {
-  Add20Regular, ArrowSync20Regular, MoreHorizontal20Regular, TargetArrow20Regular,
+  Add20Regular, ArrowSwap20Regular, ArrowSync20Regular, MoreHorizontal20Regular,
+  TargetArrow20Regular,
 } from "@fluentui/react-icons";
 import Plot from "@/components/Plot";
 import { accountOptions, useRefs } from "@/components/refs";
@@ -159,9 +160,9 @@ export default function Investments() {
       {tab === "holdings" && (
         <div className="card table-wrap" style={{ padding: "4px 8px" }}>
           {hs.length === 0 ? <Empty>{t("No holdings yet.")}</Empty> : (
-            <table>
+            <table className="holdings">
               <thead><tr><th>{t("Holding")}</th><th className="num">{t("Quantity")}</th>
-                <th className="num">{t("Avg cost")}</th><th className="num">{t("Price")}</th>
+                <th className="num">{t("Price")}</th>
                 <th className="num">{t("Value")}</th><th className="num">{t("Gain")}</th>
                 <th className="num">XIRR</th><th /></tr></thead>
               <tbody>{hs.map((h) => (
@@ -171,8 +172,9 @@ export default function Investments() {
                     <Badge appearance="tint">{t(ASSET_CLASSES[h.asset_class])}</Badge>
                     {h.price_source !== "manual" && <Badge appearance="tint" color="brand">{sourceOf(h.price_source)}</Badge>}
                   </div><span className="cell-sub">{h.name}</span></td>
-                  <td className="num">{num(h.quantity, 4)}</td>
-                  <td className="num">{money(h.avg_cost, h.currency)}</td>
+                  <td className="num">{num(h.quantity, 4)}
+                    <span className="cell-sub" title={t("Avg cost")}>
+                      {t("Avg. {v}", { v: money(h.avg_cost, h.currency) })}</span></td>
                   <td className="num">{money(h.last_price, h.currency)}
                     <span className="cell-sub">{date(h.price_date)}</span></td>
                   <td className="num">{money(h.market_value, h.currency)}</td>
@@ -180,7 +182,8 @@ export default function Investments() {
                     <span className="cell-sub">{pct(h.unrealized_pl_pct)}</span></td>
                   <td className={`num ${signClass(xirrOf(h.id))}`}>{pct(xirrOf(h.id))}</td>
                   <td className="actions">
-                    <Button size="small" onClick={() => setTrade(h)}>{t("Trade")}</Button>{" "}
+                    <Button size="small" appearance="subtle" icon={<ArrowSwap20Regular />}
+                      title={t("Trade")} aria-label={t("Trade")} onClick={() => setTrade(h)} />
                     <Menu>
                       <MenuTrigger disableButtonEnhancement>
                         <Button appearance="subtle" size="small" icon={<MoreHorizontal20Regular />}
