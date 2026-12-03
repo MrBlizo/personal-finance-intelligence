@@ -18,6 +18,10 @@ YELLOW = "#C99A06"
 BLUE = "#4C6EF5"
 VERM = "#EC5F9E"
 PURPLE = "#9775FA"
+# Money in and out (FLOW in gen-tokens.mjs): the lime and pink of the
+# net-worth card.
+INCOME = "#C5F331"
+EXPENSE = "#FF99C8"
 RED = "#BE1818"
 GREY = "#8A8F98"
 ASSET_LABELS = {"stock": "Stocks", "etf": "ETFs", "bond": "Bonds",
@@ -73,9 +77,9 @@ def monthly_cashflow(df: pd.DataFrame, currency: str) -> dict:
     income, spend = income.reindex(idx, fill_value=0), spend.reindex(
         idx, fill_value=0)
     fig = go.Figure([
-        go.Bar(x=idx, y=income, name="Income", marker_color=GREEN,
+        go.Bar(x=idx, y=income, name="Income", marker_color=INCOME,
                hovertemplate="%{y:,.2f}<extra>Income</extra>"),
-        go.Bar(x=idx, y=spend, name="Expenses", marker_color=VERM,
+        go.Bar(x=idx, y=spend, name="Expenses", marker_color=EXPENSE,
                hovertemplate="%{y:,.2f}<extra>Expenses</extra>"),
         go.Scatter(x=idx, y=income - spend, name="Net", mode="lines+markers",
                    line={"color": BLUE, "width": 2},

@@ -1,11 +1,12 @@
 // Month by month: what came in, what was spent, paid and saved each month,
-// the same view as "Month by month" on the PC, plus the year so far.
+// the same view as "Monthly budget" on the PC, plus the year so far.
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../data/repo.dart';
+import 'backdrop.dart';
 import 'count_up.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -44,7 +45,7 @@ class _MonthsPageState extends State<MonthsPage> {
     final acc = context.accents;
 
     return Scaffold(
-      appBar: AppBar(title: Text(app.t('Month by month'))),
+      appBar: AppBar(title: Text(app.t('Monthly budget'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 40),
         children: [
@@ -231,7 +232,6 @@ class _MonthPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final colors = context.moneyColors;
     Widget bar(double v, Color c) => Container(
           width: 7,
           height: 4 + 30 * v.clamp(0.0, 1.0),
@@ -254,7 +254,7 @@ class _MonthPill extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.end,
-              children: [bar(income, colors.positive), const SizedBox(width: 3), bar(spent, scheme.error)],
+              children: [bar(income, chartIncome), const SizedBox(width: 3), bar(spent, chartExpense)],
             ),
             const SizedBox(height: 6),
             Text(label,
@@ -280,12 +280,15 @@ class _HeroTile extends StatelessWidget {
     final acc = context.accents;
     final fg = acc.onLavenderContainer;
     return Container(
-      padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(32),
         color: acc.lavenderContainer,
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      child: HeroShapes(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(label, style: TextStyle(color: fg, fontWeight: FontWeight.w600)),
         const SizedBox(height: 4),
         FittedBox(
@@ -299,6 +302,8 @@ class _HeroTile extends StatelessWidget {
           Text(sub!, style: TextStyle(color: fg.withValues(alpha: 0.85))),
         ],
       ]),
+        ),
+      ),
     );
   }
 }

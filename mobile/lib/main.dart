@@ -13,6 +13,7 @@ import 'data/schema.dart';
 import 'launch.dart';
 import 'notify.dart';
 import 'state.dart';
+import 'ui/backdrop.dart';
 import 'ui/edit_transaction.dart';
 import 'ui/settings.dart';
 import 'ui/shell.dart';
@@ -65,6 +66,8 @@ class PfiApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      // One backdrop behind every screen, dialog route and transition.
+      builder: (context, child) => Backdrop(child: child ?? const SizedBox()),
       home: app.onboarded ? const HomeShell() : const WelcomePage(),
     );
   }

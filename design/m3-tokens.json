@@ -72,7 +72,10 @@
     "chartOrange": "#F2994A",
     "chartPurple": "#9775FA",
     "chartYellow": "#C99A06",
-    "chartGrey": "#8A8F98"
+    "chartGrey": "#8A8F98",
+    "chartIncome": "#C5F331",
+    "chartExpense": "#FF99C8",
+    "chartNet": "#1A41FF"
   },
   "dark": {
     "primary": "#bbc3ff",
@@ -144,6 +147,9 @@
     "chartOrange": "#F2994A",
     "chartPurple": "#9775FA",
     "chartYellow": "#C99A06",
-    "chartGrey": "#8A8F98"
+    "chartGrey": "#8A8F98",
+    "chartIncome": "#C5F331",
+    "chartExpense": "#FF99C8",
+    "chartNet": "#1A41FF"
   }
 }

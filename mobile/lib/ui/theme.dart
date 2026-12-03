@@ -2,11 +2,13 @@
 // default Indigo seed uses the generated schemes from m3_tokens.dart; other
 // seeds use the vibrant variant. Tiles (lavender, lime, pink, cyan), filled
 // buttons and chart colours stay the same in light and dark mode.
+import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 
 import 'm3_tokens.dart';
 
-export 'm3_tokens.dart' show AccentColors, MoneyColors, chartColors, pfiSeed;
+export 'm3_tokens.dart'
+    show AccentColors, MoneyColors, chartColors, chartExpense, chartIncome, pfiSeed;
 
 // Shape scale (same values as --md-sys-shape-corner-* on the PC).
 const _extraSmall = 4.0;
@@ -32,11 +34,14 @@ ThemeData buildTheme(Color seed, Brightness brightness) {
   final base = ThemeData(colorScheme: scheme, useMaterial3: true);
   final text = base.textTheme;
   return base.copyWith(
-    // Screens fade and slide forward, like the pages of the Windows app.
+    // Screens fade through (out, then in) over the shared backdrop, so the
+    // old and the new screen never show at once.
     pageTransitionsTheme: const PageTransitionsTheme(builders: {
-      TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+      TargetPlatform.android:
+          FadeThroughPageTransitionsBuilder(fillColor: Colors.transparent),
     }),
-    scaffoldBackgroundColor: scheme.surface,
+    // Screens are see-through: the Backdrop colour fields show behind all.
+    scaffoldBackgroundColor: Colors.transparent,
     extensions: [
       dark ? MoneyColors.dark : MoneyColors.light,
       dark ? AccentColors.dark : AccentColors.light,
@@ -55,7 +60,7 @@ ThemeData buildTheme(Color seed, Brightness brightness) {
       headlineSmall: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
     ),
     appBarTheme: AppBarTheme(
-      backgroundColor: scheme.surface,
+      backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
       scrolledUnderElevation: 0,
       centerTitle: false,

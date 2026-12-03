@@ -48,6 +48,9 @@ export const CHART = {
   blue: "#4C6EF5", verm: "#EC5F9E", green: "#7CB518", sky: "#1FB5D8",
   orange: "#F2994A", purple: "#9775FA", yellow: "#C99A06", grey: "#8A8F98",
 };
+// Money in and out, in the colours of the net-worth card: the lime shape,
+// a deeper tone of its pink flower, and the indigo of the figure.
+export const FLOW = { income: "#C5F331", expense: "#FF99C8", net: "#1A41FF" };
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const kebab = (s) => s.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
@@ -81,6 +84,7 @@ function scheme(seedHex, dark) {
   out.brand = hexFromArgb(MaterialDynamicColors.primary.getArgb(light));
   out.onBrand = hexFromArgb(MaterialDynamicColors.onPrimary.getArgb(light));
   for (const [name, hex] of Object.entries(CHART)) out["chart" + cap(name)] = hex;
+  for (const [name, hex] of Object.entries(FLOW)) out["chart" + cap(name)] = hex;
   return out;
 }
 
@@ -198,6 +202,11 @@ ${dartScheme(tokens.dark)}
 const chartColors = <Color>[
 ${Object.values(CHART).slice(0, 7).map((h) => "  " + dartColor(h) + ",").join("\n")}
 ];
+
+/// Money in, money out and the net line (see FLOW in gen-tokens.mjs).
+const chartIncome = ${dartColor(FLOW.income)};
+const chartExpense = ${dartColor(FLOW.expense)};
+const chartNet = ${dartColor(FLOW.net)};
 
 /// Expressive tile colours (lavender, lime, pink, cyan): the same light
 /// containers in light and dark mode.
