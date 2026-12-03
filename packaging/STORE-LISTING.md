@@ -39,6 +39,35 @@ account (Accounts › Add account) and a few transactions (Ctrl+N), or import
 any bank CSV file under Import. First start takes a few seconds while the
 private database is created."
 
+## What's new in 1.0.2 (paste into "What's new in this version")
+
+**English**
+
+Version 1.0.2
+• Big amounts always fit their tiles, whatever the window size.
+• Tables fit their cards; a soft fade shows when more columns are to the side.
+• Rows of tiles fill evenly, and charts with few months get slimmer, rounded bars.
+• Pages slide in softly, buttons respond to a press and errors get noticed.
+• A calmer backdrop behind the app.
+
+**Français**
+
+Version 1.0.2
+• Les gros montants tiennent toujours dans leur tuile, quelle que soit la taille de la fenêtre.
+• Les tableaux tiennent dans leur carte ; un léger fondu indique d'autres colonnes à côté.
+• Les rangées de tuiles se remplissent régulièrement, et les graphiques de quelques mois ont des barres plus fines et arrondies.
+• Les pages glissent en douceur, les boutons réagissent au clic et les erreurs se remarquent.
+• Un arrière-plan plus calme.
+
+**العربية**
+
+الإصدار 1.0.2
+• المبالغ الكبيرة تتسع دائمًا داخل بطاقاتها مهما كان حجم النافذة.
+• الجداول تتسع داخل بطاقاتها، وتلاشٍ خفيف يدل على وجود أعمدة أخرى جانبًا.
+• صفوف البطاقات تمتلئ بالتساوي، والرسوم البيانية لأشهر قليلة أصبحت بأعمدة أنحف ومستديرة.
+• الصفحات تنزلق بلطف، والأزرار تستجيب للضغط، والأخطاء تلفت الانتباه.
+• خلفية أهدأ للتطبيق.
+
 ## What's new in 1.0.1 (paste into "What's new in this version")
 
 **English**

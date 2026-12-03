@@ -113,7 +113,17 @@ function repaint<V>(v: V, css: CSSStyleDeclaration): V {
   return v;
 }
 
-function themed(layout: Record<string, unknown>) {
+/** Bar charts with only a few periods get slimmer bars instead of slabs. */
+function barGap(data: unknown[]) {
+  const xs = new Set<unknown>();
+  for (const tr of data as { type?: string; x?: unknown[]; orientation?: string }[]) {
+    if (tr.type === "bar" && tr.orientation !== "h") (tr.x ?? []).forEach((x) => xs.add(x));
+  }
+  const n = xs.size;
+  return n === 0 ? undefined : n <= 2 ? 0.6 : n <= 4 ? 0.45 : n <= 8 ? 0.32 : 0.25;
+}
+
+function themed(layout: Record<string, unknown>, data: unknown[] = []) {
   const css = getComputedStyle(document.documentElement);
   const text = css.getPropertyValue("--text-2").trim() || "#555";
   const grid = css.getPropertyValue("--divider").trim() || "#ddd";
@@ -134,6 +144,8 @@ function themed(layout: Record<string, unknown>) {
   out.autosize = true;
   // Values glide to their new place when a filter or the period changes.
   out.transition = { duration: 450, easing: "cubic-in-out" };
+  if (out.bargap === undefined) out.bargap = barGap(data);
+  if (out.barcornerradius === undefined) out.barcornerradius = 4;
   return out;
 }
 
@@ -152,7 +164,8 @@ export default function Plot({ figure, height = 320 }: {
     loadPlotly().then((P) => {
       if (!alive) return;
       const css = getComputedStyle(document.documentElement);
-      P.react(el, repaint(fig.data, css), { ...themed(repaint(fig.layout, css)), height }, {
+      const data = repaint(fig.data, css);
+      P.react(el, data, { ...themed(repaint(fig.layout, css), data), height }, {
         displaylogo: false, responsive: true, displayModeBar: "hover", locale: lang,
         modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d"],
       });

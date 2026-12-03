@@ -337,7 +337,9 @@ def test_transactions_without_payee_do_not_break_analysis(api):
         "account_id": acc, "txn_date": when, "amount": "-5",
         "description": "Coffee", "merchant": "Bakery"})
     assert api.get("/api/insights").status_code == 200
-    month = date.today().strftime("%Y-%m")
+    # the month of the rows, not today's (they are in last month on the
+    # first three days of a month)
+    month = when[:7]
     rep = api.get("/api/reports/monthly", params={"month": month})
     assert rep.status_code == 200, rep.text
     assert rep.json()["largest"][0]["description"].startswith("Cash")

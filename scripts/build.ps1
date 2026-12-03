@@ -22,7 +22,7 @@ param(
     [switch]$SkipInstaller,
     [switch]$SkipMsix,
     [switch]$DebugBuild,
-    [string]$Version = "1.0.1"
+    [string]$Version = "1.0.2"
 )
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"

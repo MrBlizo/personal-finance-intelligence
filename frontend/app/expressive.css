@@ -430,3 +430,110 @@ kbd {
   .nav-children:not([hidden]) { animation: none; }
   .nav-chevron { transition: none; }
 }
+
+
+/* ==== 1.0.2: fitting, motion and surfaces ==== */
+
+/* Big figures shrink to fit their tile instead of touching the edge
+   (FitText). Tiles and heroes are size containers, so type scales with the
+   tile, not with the window. */
+.fit-text { display: block; white-space: nowrap; font-size: calc(var(--fit, 1) * 1em); }
+.fit-sizer { display: block; width: max-content; height: 0; overflow: hidden;
+  visibility: hidden; }
+.fit-shown { display: block; overflow: hidden; text-overflow: ellipsis; }
+.kpi, .home-hero, .month-hero, .year-hero { container-type: inline-size; }
+.kpi-value { font-size: clamp(20px, 12.5cqi, 30px); }
+.home-hero-value, .month-hero-value { font-size: clamp(36px, 13cqi, 80px); }
+.year-big { display: block; font-size: clamp(36px, 12cqi, 72px); overflow-wrap: normal; }
+.kpi-label, .kpi-sub { overflow-wrap: break-word; }
+
+/* The hero shapes scale with the hero and stay in the corner, clear of the
+   figure. */
+.home-hero::before, .month-hero::before {
+  width: clamp(150px, 40cqi, 280px); height: clamp(150px, 40cqi, 280px);
+  inset-inline-end: calc(clamp(150px, 40cqi, 280px) * -0.3);
+  top: calc(clamp(150px, 40cqi, 280px) * -0.34); }
+.home-hero::after, .month-hero::after {
+  width: clamp(70px, 18cqi, 120px); height: clamp(70px, 18cqi, 120px);
+  inset-inline-end: clamp(60px, 26cqi, 140px); bottom: calc(clamp(70px, 18cqi, 120px) * -0.42); }
+
+/* Tile rows fill every line: 5 tiles become 3 + 2, never 4 + 1. */
+.kpis { display: flex; flex-wrap: wrap; }
+.kpis > * { flex: 1 1 190px; min-width: 0; }
+
+/* Tables: tighter cells in narrow cards, and a soft fade at an edge that
+   has more columns behind it. */
+.table-wrap { container-type: inline-size; }
+@container (max-width: 860px) {
+  th, td { padding-inline: 8px; }
+}
+table.holdings td:first-child { min-width: 10rem; }
+.fui-TabList { overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.fui-TabList::-webkit-scrollbar { display: none; }
+@property --fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@supports (animation-timeline: scroll()) {
+  .table-wrap, .fui-TabList {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-start),
+      #000 calc(100% - var(--fade-end)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-start),
+      #000 calc(100% - var(--fade-end)), transparent);
+    animation: edge-fade linear both; animation-timeline: scroll(self inline); }
+  [dir="rtl"] .table-wrap, [dir="rtl"] .fui-TabList {
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--fade-start),
+      #000 calc(100% - var(--fade-end)), transparent);
+    mask-image: linear-gradient(to left, transparent, #000 var(--fade-start),
+      #000 calc(100% - var(--fade-end)), transparent); }
+}
+@keyframes edge-fade {
+  0% { --fade-start: 0px; --fade-end: 40px; }
+  6% { --fade-start: 40px; }
+  94% { --fade-end: 40px; }
+  100% { --fade-start: 40px; --fade-end: 0px; }
+}
+
+/* ---- motion ---- */
+/* Pages slide in softly when you switch. */
+.page-in { animation: page-in .32s var(--md-sys-motion-easing-emphasized-decelerate, ease-out) backwards; }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+/* Buttons give a little when pressed. */
+.fui-Button, .fab, .nav-item, .nav-search {
+  transition: transform .16s var(--spring), background-color .2s, box-shadow .2s; }
+.fui-Button:active:not(:disabled), .fab:active, .nav-item:active, .nav-search:active {
+  transform: scale(.96); }
+/* Errors nudge once so they are noticed. */
+.banner-error { animation: nudge .42s ease-in-out 1; }
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); } 60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); } }
+
+/* ---- surfaces ---- */
+/* A calm backdrop of soft colour fields behind the app (no image, no
+   noise): lavender, lime and pink from the theme at low strength. */
+body {
+  background:
+    radial-gradient(60vmax 50vmax at 0% 0%,
+      color-mix(in srgb, var(--c-lavender) 70%, transparent), transparent 60%),
+    radial-gradient(40vmax 40vmax at 100% 100%,
+      color-mix(in srgb, var(--c-pink) 30%, transparent), transparent 65%),
+    radial-gradient(35vmax 30vmax at 12% 100%,
+      color-mix(in srgb, var(--c-lime) 22%, transparent), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+[data-theme="dark"] body {
+  background:
+    radial-gradient(60vmax 50vmax at 0% 0%,
+      color-mix(in srgb, var(--c-lavender) 10%, transparent), transparent 60%),
+    radial-gradient(40vmax 40vmax at 100% 100%,
+      color-mix(in srgb, var(--c-pink) 6%, transparent), transparent 65%),
+    var(--bg);
+  background-attachment: fixed;
+}
+.nav-drawer { padding-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-in, .banner-error { animation: none; }
+  .fui-Button:active, .fab:active, .nav-item:active, .nav-search:active { transform: none; }
+}
