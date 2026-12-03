@@ -19,6 +19,8 @@
   --chart-blue: var(--md-sys-color-chart-blue);
   --chart-green: var(--md-sys-color-chart-green);
   --chart-verm: var(--md-sys-color-chart-verm);
+  --chart-income: var(--md-sys-color-chart-income);
+  --chart-expense: var(--md-sys-color-chart-expense);
   --chart-orange: var(--md-sys-color-chart-orange);
   --chart-sky: var(--md-sys-color-chart-sky);
   --chart-yellow: var(--md-sys-color-chart-yellow);
@@ -145,8 +147,8 @@ ul.list > .list-row { display: flex; justify-content: space-between; align-items
   color: var(--md-sys-color-on-brand); border-radius: 28px; transform: translateY(-2px); }
 .month-bars { height: 56px; width: 32px; display: flex; align-items: flex-end; gap: 3px; }
 .month-bars .bar { flex: 1; border-radius: 6px 6px 3px 3px; min-height: 3px; }
-.month-bars .in { background: var(--chart-green); }
-.month-bars .out { background: var(--chart-verm); }
+.month-bars .in { background: var(--chart-income); }
+.month-bars .out { background: var(--chart-expense); }
 .month-pill[aria-selected="true"] .in { background: var(--md-sys-color-lime); }
 .month-pill[aria-selected="true"] .out { background: var(--md-sys-color-on-brand); }
 .month-top { display: grid; gap: 16px; margin-bottom: 16px;
@@ -537,3 +539,61 @@ body {
   .page-in, .banner-error { animation: none; }
   .fui-Button:active, .fab:active, .nav-item:active, .nav-search:active { transform: none; }
 }
+
+/* ==== 1.0.3: one backdrop everywhere, no classic scrollbar, theme reveal ==== */
+
+/* The window scrolls without the classic Windows scrollbar; inner lists
+   keep a thin, quiet one. */
+html, body { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+* { scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--md-sys-color-outline) 45%, transparent) transparent; }
+
+/* The same soft colour fields show behind the menu and behind the page:
+   the page panel is frosted glass over them, not a separate flat sheet. */
+body {
+  background:
+    radial-gradient(55vmax 45vmax at 0% 0%,
+      color-mix(in srgb, var(--c-lavender) 85%, transparent), transparent 62%),
+    radial-gradient(45vmax 40vmax at 100% 0%,
+      color-mix(in srgb, var(--c-cyan) 30%, transparent), transparent 60%),
+    radial-gradient(45vmax 45vmax at 100% 100%,
+      color-mix(in srgb, var(--c-pink) 40%, transparent), transparent 62%),
+    radial-gradient(40vmax 35vmax at 0% 100%,
+      color-mix(in srgb, var(--c-lime) 30%, transparent), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+[data-theme="dark"] body {
+  background:
+    radial-gradient(55vmax 45vmax at 0% 0%,
+      color-mix(in srgb, var(--c-lavender) 13%, transparent), transparent 62%),
+    radial-gradient(45vmax 40vmax at 100% 0%,
+      color-mix(in srgb, var(--c-cyan) 6%, transparent), transparent 60%),
+    radial-gradient(45vmax 45vmax at 100% 100%,
+      color-mix(in srgb, var(--c-pink) 8%, transparent), transparent 62%),
+    radial-gradient(40vmax 35vmax at 0% 100%,
+      color-mix(in srgb, var(--c-lime) 6%, transparent), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+.main {
+  background: color-mix(in srgb, var(--md-sys-color-surface) 58%, transparent);
+  -webkit-backdrop-filter: blur(28px) saturate(1.15);
+  backdrop-filter: blur(28px) saturate(1.15);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #fff 55%, transparent);
+}
+[data-theme="dark"] .main {
+  background: color-mix(in srgb, var(--md-sys-color-surface) 70%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #fff 7%, transparent);
+}
+.nav-drawer, .nav-rail { background: transparent; }
+
+/* Theme change: the new look grows as a circle from the theme button. */
+::view-transition-old(root), ::view-transition-new(root) {
+  animation: none; mix-blend-mode: normal; }
+.theme-switching::view-transition-new(root) {
+  animation: theme-reveal .6s cubic-bezier(.2, 0, 0, 1); }
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--vt-x) var(--vt-y)); }
+  to { clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y)); } }

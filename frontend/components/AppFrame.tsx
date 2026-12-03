@@ -26,7 +26,7 @@ type NavGroup = { id: string; label: string; glyph: string; children: NavLink[] 
 /** The drawer: a few top-level destinations, related pages grouped. */
 export const NAV_TREE: (NavLink | NavGroup)[] = [
   { href: "/", label: "Home", glyph: I.home },
-  { href: "/months/", label: "Month by month", glyph: I.calendarViewMonth },
+  { href: "/months/", label: "Monthly budget", glyph: I.calendarViewMonth },
   { id: "money", label: "Money", glyph: I.payments, children: [
     { href: "/transactions/", label: "Transactions", glyph: I.receiptLong },
     { href: "/accounts/", label: "Accounts", glyph: I.accountBalance },

@@ -1,4 +1,5 @@
 // The main screens: Home, Budget, Spending, Accounts and Plan.
+import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -6,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../data/repo.dart';
 import '../state.dart';
 import '../updates.dart';
+import 'backdrop.dart';
 import 'count_up.dart';
 import 'edit_transaction.dart';
 import 'import_csv.dart';
@@ -37,7 +39,18 @@ class _HomeShellState extends State<HomeShell> {
       const PlanPage(),
     ];
     return Scaffold(
-      body: SafeArea(child: pages[tab]),
+      // Tabs fade through each other (Material motion, animations package).
+      body: SafeArea(
+        child: PageTransitionSwitcher(
+          transitionBuilder: (child, primary, secondary) => FadeThroughTransition(
+            animation: primary,
+            secondaryAnimation: secondary,
+            fillColor: Colors.transparent,
+            child: child,
+          ),
+          child: KeyedSubtree(key: ValueKey(tab), child: pages[tab]),
+        ),
+      ),
       floatingActionButton: tab == 0 || tab == 2
           ? FloatingActionButton.large(
               onPressed: () => openEditor(context),
@@ -182,7 +195,7 @@ class HomePage extends StatelessWidget {
                 child: ListTile(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                   leading: Icon(Icons.calendar_view_month_rounded, color: scheme.primary),
-                  title: Text(app.t('Month by month')),
+                  title: Text(app.t('Monthly budget')),
                   subtitle: Text(app.t('What you spent, paid and saved each month')),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => _openMonths(context),
@@ -279,12 +292,15 @@ class _Hero extends StatelessWidget {
     final acc = context.accents;
     final fg = acc.onLavenderContainer;
     return Container(
-      padding: const EdgeInsets.fromLTRB(22, 22, 22, 18),
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(28),
         color: acc.lavenderContainer,
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      child: HeroShapes(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(22, 22, 22, 18),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(label.toUpperCase(),
             style: TextStyle(
                 color: fg.withValues(alpha: 0.75),
@@ -302,6 +318,8 @@ class _Hero extends StatelessWidget {
         const SizedBox(height: 20),
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: actions),
       ]),
+        ),
+      ),
     );
   }
 }

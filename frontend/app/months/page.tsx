@@ -1,5 +1,5 @@
 "use client";
-// Month by month: what came in, what was spent, what was paid and saved.
+// Monthly budget (was "Month by month"): what came in, what was spent, what was paid and saved.
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Button, Tooltip } from "@fluentui/react-components";
@@ -82,7 +82,7 @@ export default function Months() {
 
   return (
     <>
-      <PageHead title={t("Month by month")} sub={month ? label(month) : undefined}>
+      <PageHead title={t("Monthly budget")} sub={month ? label(month) : undefined}>
         <Tooltip content={t("Previous month")} relationship="label">
           <Button appearance="subtle" icon={<ChevronLeft20Regular />} disabled={!month || month === first}
             onClick={() => month && setMonth(shift(month, -1))} /></Tooltip>

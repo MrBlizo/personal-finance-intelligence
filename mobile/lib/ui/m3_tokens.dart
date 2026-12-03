@@ -93,6 +93,11 @@ const chartColors = <Color>[
   Color(0xFFC99A06),
 ];
 
+/// Money in, money out and the net line (see FLOW in gen-tokens.mjs).
+const chartIncome = Color(0xFFC5F331);
+const chartExpense = Color(0xFFFF99C8);
+const chartNet = Color(0xFF1A41FF);
+
 /// Expressive tile colours (lavender, lime, pink, cyan): the same light
 /// containers in light and dark mode.
 class AccentColors extends ThemeExtension<AccentColors> {

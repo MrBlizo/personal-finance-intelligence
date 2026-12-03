@@ -70,6 +70,9 @@
   --md-sys-color-chart-purple: #9775FA;
   --md-sys-color-chart-yellow: #C99A06;
   --md-sys-color-chart-grey: #8A8F98;
+  --md-sys-color-chart-income: #C5F331;
+  --md-sys-color-chart-expense: #FF99C8;
+  --md-sys-color-chart-net: #1A41FF;
 }
 :root[data-theme="dark"] {
   --md-sys-color-primary: #bbc3ff;
@@ -142,4 +145,7 @@
   --md-sys-color-chart-purple: #9775FA;
   --md-sys-color-chart-yellow: #C99A06;
   --md-sys-color-chart-grey: #8A8F98;
+  --md-sys-color-chart-income: #C5F331;
+  --md-sys-color-chart-expense: #FF99C8;
+  --md-sys-color-chart-net: #1A41FF;
 }

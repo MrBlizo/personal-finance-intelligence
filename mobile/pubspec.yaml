@@ -1,12 +1,14 @@
 name: pfi
 description: Personal Finance for Android and iOS, in sync with Personal Finance on Windows.
 publish_to: "none"
-version: 1.0.2+7
+version: 1.0.3+8
 
 environment:
   sdk: ">=3.6.0 <4.0.0"
 
 dependencies:
+  # Material motion transitions (BSD-3-Clause, by the Flutter team).
+  animations: ^2.1.1
   flutter:
     sdk: flutter
   flutter_local_notifications: ^19.0.0

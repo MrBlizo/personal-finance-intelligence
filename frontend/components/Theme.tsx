@@ -10,7 +10,8 @@ import {
 import {
   DarkTheme20Regular, WeatherMoon20Regular, WeatherSunny20Regular,
 } from "@fluentui/react-icons";
-import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, ReactNode, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useT } from "@/lib/i18n";
 import { cssVars, primaryRamp, schemeFor, SEED } from "@/lib/m3";
 import { notifyTheme } from "@/lib/shell";
@@ -173,19 +174,49 @@ export function ThemeRoot({ dir, pref, onChange, accent, onAccent, children }: {
 }
 
 /** Light / dark / follow Windows, shown in every page header. */
+/** Switches the theme with a circle that grows from the button (View
+ *  Transitions API); a plain switch where it is missing or motion is off. */
+function revealTheme(from: HTMLElement | null, apply: () => void) {
+  const doc = document as Document & {
+    startViewTransition?: (cb: () => void) => unknown;
+  };
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!doc.startViewTransition || still || !from) { apply(); return; }
+  const r = from.getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const root = document.documentElement.style;
+  root.setProperty("--vt-x", `${x}px`);
+  root.setProperty("--vt-y", `${y}px`);
+  root.setProperty("--vt-r", `${Math.ceil(far)}px`);
+  document.documentElement.classList.add("theme-switching");
+  const vt = doc.startViewTransition(() => flushSync(apply)) as
+    { finished?: Promise<void> } | undefined;
+  const done = () => document.documentElement.classList.remove("theme-switching");
+  vt?.finished?.then(done, done) ?? done();
+}
+
 export function ThemeMenu() {
   const t = useT();
-  const { pref, dark, setPref } = useTheme();
+  const { pref, dark, setPref, accent } = useTheme();
+  const btn = useRef<HTMLButtonElement>(null);
+  const choose = (p: ThemePref) => revealTheme(btn.current, () => {
+    setPref(p);
+    const next = p === "system"
+      ? window.matchMedia("(prefers-color-scheme: dark)").matches : p === "dark";
+    document.documentElement.dataset.theme = next ? "dark" : "light";
+    applyScheme(accent || DEFAULT_ACCENT, next);
+  });
   const icon = pref === "system" ? <DarkTheme20Regular />
     : dark ? <WeatherMoon20Regular /> : <WeatherSunny20Regular />;
   const label = t("Theme: {name}", { name: t(pref === "system" ? "Same as Windows"
     : pref === "dark" ? "Dark" : "Light") });
   return (
     <Menu checkedValues={{ theme: [pref] }}
-      onCheckedValueChange={(_, d) => setPref(d.checkedItems[0] as ThemePref)}>
+      onCheckedValueChange={(_, d) => choose(d.checkedItems[0] as ThemePref)}>
       <MenuTrigger disableButtonEnhancement>
         <Tooltip content={label} relationship="label">
-          <Button appearance="subtle" icon={icon} className="theme-btn" />
+          <Button appearance="subtle" icon={icon} className="theme-btn" ref={btn} />
         </Tooltip>
       </MenuTrigger>
       <MenuPopover>

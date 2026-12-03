@@ -39,6 +39,38 @@ account (Accounts › Add account) and a few transactions (Ctrl+N), or import
 any bank CSV file under Import. First start takes a few seconds while the
 private database is created."
 
+## What's new in 1.0.3 (paste into "What's new in this version")
+
+**English**
+
+Version 1.0.3
+• One soft colour backdrop behind the whole app, with the page shown as frosted glass over it.
+• Income and expenses are drawn in the lime and pink of the net-worth card.
+• "Month by month" is now called "Monthly budget".
+• Switching between light and dark mode grows as a circle from the theme button.
+• No more classic scrollbar along the window edge.
+• Phone: the net-worth card has the same shapes as on the PC, the same backdrop is behind every screen, and screens fade smoothly into each other.
+
+**Français**
+
+Version 1.0.3
+• Un seul fond aux couleurs douces derrière toute l'application, avec la page en verre dépoli par-dessus.
+• Les revenus et les dépenses prennent le vert citron et le rose de la carte du patrimoine.
+• « Mois par mois » s'appelle maintenant « Budget mensuel ».
+• Le passage entre mode clair et mode sombre s'étend en cercle depuis le bouton de thème.
+• Plus de barre de défilement classique le long de la fenêtre.
+• Téléphone : la carte du patrimoine a les mêmes formes que sur le PC, le même fond est derrière chaque écran, et les écrans s'enchaînent en fondu.
+
+**العربية**
+
+الإصدار 1.0.3
+• خلفية واحدة بألوان هادئة خلف التطبيق كله، والصفحة تظهر فوقها كزجاج مصنفر.
+• الدخل والمصاريف يظهران بالأخضر الليموني والوردي من بطاقة صافي الثروة.
+• «شهراً بشهر» أصبح اسمه «الميزانية الشهرية».
+• التبديل بين الوضع الفاتح والداكن يتسع كدائرة من زر المظهر.
+• لا مزيد من شريط التمرير التقليدي على حافة النافذة.
+• الهاتف: بطاقة صافي الثروة بنفس أشكال الحاسوب، ونفس الخلفية خلف كل شاشة، والشاشات تنتقل بتلاشٍ ناعم.
+
 ## What's new in 1.0.2 (paste into "What's new in this version")
 
 **English**
