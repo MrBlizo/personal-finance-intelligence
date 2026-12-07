@@ -22,6 +22,7 @@ import { Suggestion, TagInfo, Txn, del, downloadUrl, get, patch, post } from "@/
 import { evalAmount } from "@/lib/calc";
 import { date, money, pct, signClass, today } from "@/lib/format";
 import { useT } from "@/lib/i18n";
+import { DateField } from "@/components/DateField";
 
 const PAGE = 100;
 
@@ -186,10 +187,10 @@ export default function Transactions() {
           <option value="expense">{t("Expense")}</option>
           <option value="transfer">{t("Transfer")}</option>
         </Select>
-        <Input type="date" value={f.start} aria-label={t("From")}
-          onChange={(_, d) => setFilter("start", d.value)} />
-        <Input type="date" value={f.end} aria-label={t("To")}
-          onChange={(_, d) => setFilter("end", d.value)} />
+        <DateField value={f.start} aria-label={t("From")} allowEmpty
+          onChange={(d) => setFilter("start", d)} />
+        <DateField value={f.end} aria-label={t("To")} allowEmpty
+          onChange={(d) => setFilter("end", d)} />
         {!!tagList.data?.length && (
           <Select value={f.tag} onChange={(_, d) => setFilter("tag", d.value)}>
             <option value="">{t("All tags")}</option>

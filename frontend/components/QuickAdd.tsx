@@ -15,6 +15,7 @@ import { PayeeHint, Txn, api, get, post } from "@/lib/api";
 import { evalAmount, isFormula } from "@/lib/calc";
 import { money, today } from "@/lib/format";
 import { useT } from "@/lib/i18n";
+import { DateField } from "./DateField";
 
 const LAST_ACCOUNT = "pfi.quickadd.account";
 const remember = (id: string) => { try { localStorage.setItem(LAST_ACCOUNT, id); } catch { /* private mode */ } };
@@ -203,7 +204,7 @@ export function QuickAdd({ onClose, onSaved }: { onClose: () => void; onSaved?: 
           </Select>
         </Field>
         <Field label={t("Date")} required>
-          <Input type="date" value={day} onChange={(_, d) => setDay(d.value)} />
+          <DateField value={day} onChange={setDay} />
         </Field>
         <Field label={t("Note")} className="full">
           <Input value={note} onChange={(_, d) => setNote(d.value)} />

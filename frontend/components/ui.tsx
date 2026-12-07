@@ -13,6 +13,7 @@ import { useT } from "@/lib/i18n";
 import { ThemeMenu } from "./Theme";
 import { CountUp } from "./CountUp";
 import { FitText } from "./FitText";
+import { DateField } from "./DateField";
 
 export function useLoad<T>(fn: () => Promise<T>, deps: unknown[] = []) {
   const [data, setData] = useState<T | null>(null);
@@ -245,6 +246,9 @@ export function FormModal({ title, fields: fieldsProp, initial, onSubmit, onClos
           } else if (f.type === "textarea") {
             input = <Textarea resize="vertical" value={String(v ?? "")}
               onChange={(_, d) => set(f.name, d.value)} />;
+          } else if (f.type === "date") {
+            input = <DateField value={String(v ?? "")} allowEmpty={!f.required}
+              onChange={(d) => set(f.name, d)} />;
           } else {
             input = <Input type={f.type ?? "text"} step={f.step}
               placeholder={f.placeholder} value={String(v ?? "")}
