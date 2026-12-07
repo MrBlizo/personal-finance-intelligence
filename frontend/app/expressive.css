@@ -597,3 +597,14 @@ body {
 @keyframes theme-reveal {
   from { clip-path: circle(0 at var(--vt-x) var(--vt-y)); }
   to { clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y)); } }
+
+/* Date fields (DateField): typed in the chosen order, with the browser's
+   calendar behind the button. */
+.date-field { position: relative; display: inline-flex; min-width: 10.5rem; }
+.date-field > .fui-Input { flex: 1; }
+.fui-Field .date-field { display: flex; }
+.date-native { position: absolute; inset-inline-end: 0; bottom: 0; width: 36px; height: 1px;
+  opacity: 0; pointer-events: none; border: 0; padding: 0; }
+.date-bad { outline: 2px solid var(--colorPaletteRedBorder2); outline-offset: 1px;
+  animation: nudge .42s ease-in-out 1; }
+@media (prefers-reduced-motion: reduce) { .date-bad { animation: none; } }

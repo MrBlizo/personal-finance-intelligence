@@ -10,6 +10,7 @@ import { Banner, Kpi, Section, Spinner, useLoad } from "./ui";
 import { PlotFigure, get, post } from "@/lib/api";
 import { money, num, pct, today } from "@/lib/format";
 import { useT } from "@/lib/i18n";
+import { DateField } from "./DateField";
 
 type Change =
   | { kind: "monthly"; amount: number; label?: string; start?: string }
@@ -123,8 +124,8 @@ export function WhatIfPlanner({ threshold }: { threshold: number }) {
                 onChange={(_, d) => set(i, { ...c, amount: Number(d.value ?? d.displayValue ?? 0) })} />
             </Field>
             <Field label={t(c.kind === "monthly" ? "From" : "On")} orientation="horizontal">
-              <Input type="date" value={c.start ?? today()}
-                onChange={(_, d) => set(i, { ...c, start: d.value })} />
+              <DateField value={c.start ?? today()}
+                onChange={(d) => set(i, { ...c, start: d })} />
             </Field>
           </>)}
           <Button appearance="subtle" aria-label={t("Remove")} icon={<span className="icon" aria-hidden>{I.close}</span>}

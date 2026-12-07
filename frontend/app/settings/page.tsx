@@ -25,17 +25,20 @@ import {
   Category, FxRate, LearnStatus, Rule, Settings, del, downloadUrl,
   get, post, put,
 } from "@/lib/api";
-import { CURRENCIES, date, num, pct, today } from "@/lib/format";
+import { CURRENCIES, date, formatDay, num, pct, today, type DateFormatPref } from "@/lib/format";
 import { LANGS, Lang, translate, useT } from "@/lib/i18n";
 import { inShell, notifyLockSettings, queryHello, requestLock } from "@/lib/shell";
 import { I } from "@/components/icons";
 import { GUIDE_URL } from "@/components/CommandPalette";
 
+/** 31 December: day and month can never be mixed up in the examples. */
+const SAMPLE = new Date(2026, 11, 31);
+
 type Info = { version: string; data_dir: string; database: string; database_file?: string; empty?: boolean };
 
 export default function SettingsPage() {
   const t = useT();
-  const { setLang } = usePrefs();
+  const { setLang, setDateFormat } = usePrefs();
   const theme = useTheme();
   const refs = useRefs();
   const rates = useLoad(() => get<FxRate[]>("/api/fx-rates"));
@@ -85,6 +88,20 @@ export default function SettingsPage() {
                   return translate(d.value as Lang, "Language changed.");
                 })}>
                   {LANGS.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}
+                </Select>
+              </SettingRow>
+              <SettingRow icon={I.calendarMonth} title={t("Date format")}
+                description={t("How dates are shown and typed. Automatic follows the language: month first in English, day first in French and Arabic.")}>
+                <Select value={s.date_format ?? "auto"} onChange={(_, d) => run(async () => {
+                  const f = d.value as DateFormatPref;
+                  await save({ date_format: f });
+                  setDateFormat(f);
+                  return t("Date format changed.");
+                })}>
+                  <option value="auto">{t("Automatic ({example})", { example: formatDay(SAMPLE, s.language === "en" ? "mdy" : "dmy") })}</option>
+                  <option value="mdy">{`MM/DD/YYYY (${formatDay(SAMPLE, "mdy")})`}</option>
+                  <option value="dmy">{`DD/MM/YYYY (${formatDay(SAMPLE, "dmy")})`}</option>
+                  <option value="ymd">{`YYYY-MM-DD (${formatDay(SAMPLE, "ymd")})`}</option>
                 </Select>
               </SettingRow>
               <SettingRow icon={I.contrast} title={t("Theme")}

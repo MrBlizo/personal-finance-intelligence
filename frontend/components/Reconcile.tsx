@@ -5,6 +5,7 @@ import { Banner, Confirm, Empty, Kpi, Modal, Spinner, useLoad } from "@/componen
 import { Account, ReconcileData, del, get, post } from "@/lib/api";
 import { date, money, signClass, today } from "@/lib/format";
 import { useT } from "@/lib/i18n";
+import { DateField } from "./DateField";
 
 /** Compare an account with a bank statement: tick the transactions that
  *  appear on it until the difference is zero, then finish. */
@@ -47,7 +48,7 @@ export function ReconcileDialog({ account, onClose, onDone }: {
       </div>
       <div className="form-grid" style={{ marginTop: 12 }}>
         <FField label={t("Statement date")}>
-          <Input type="date" value={stmtDate} onChange={(_, v) => { setStmtDate(v.value); setTicked(new Set()); }} />
+          <DateField value={stmtDate} onChange={(v) => { setStmtDate(v); setTicked(new Set()); }} />
         </FField>
         <FField label={t("Closing balance on the statement ({cur})", { cur })}>
           <Input type="number" step="0.01" value={balance} placeholder="1234.56"

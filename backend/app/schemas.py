@@ -44,6 +44,9 @@ class SettingsOut(BaseModel):
     price_auto_update: bool = True
     price_last_update: str | None = None
     language: str = "en"
+    #: The order of dates: "auto" follows the language (month first in
+    #: English), or "mdy", "dmy", "ymd".
+    date_format: str = "auto"
     theme: str = "system"
     app_lock: str = "off"
     lock_after_minutes: int = 5
@@ -76,6 +79,7 @@ class SettingsIn(_UpperCurrency):
     fx_auto_update: bool | None = None
     price_auto_update: bool | None = None
     language: Literal["en", "fr", "ar"] | None = None
+    date_format: Literal["auto", "mdy", "dmy", "ymd"] | None = None
     theme: Literal["system", "light", "dark"] | None = None
     app_lock: Literal["off", "hello"] | None = None
     lock_after_minutes: Annotated[int | None, Field(ge=0, le=240)] = None

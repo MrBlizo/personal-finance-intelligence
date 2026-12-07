@@ -8,6 +8,7 @@ import { Id, LoanSchedule, get } from "@/lib/api";
 import { evalAmount } from "@/lib/calc";
 import { date, money } from "@/lib/format";
 import { useT } from "@/lib/i18n";
+import { DateField } from "./DateField";
 
 export function LoanScheduleDialog({ accountId, name, onClose }: {
   accountId: Id; name: string; onClose: () => void;
@@ -32,7 +33,7 @@ export function LoanScheduleDialog({ accountId, name, onClose }: {
             placeholder={d ? String(d.payment) : ""} />
         </Field>
         <Field label={t("Debt-free by")} hint={t("Shows the payment needed to finish by this date.")}>
-          <Input type="date" value={finishBy} onChange={(_, v) => setFinishBy(v.value)} />
+          <DateField value={finishBy} allowEmpty onChange={setFinishBy} />
         </Field>
       </div>
       {data.error && <Banner kind="error">{data.error}</Banner>}

@@ -39,6 +39,26 @@ account (Accounts › Add account) and a few transactions (Ctrl+N), or import
 any bank CSV file under Import. First start takes a few seconds while the
 private database is created."
 
+## What's new in 1.0.4 (paste into "What's new in this version")
+
+**English**
+
+Version 1.0.4
+• Choose your date format in Settings › General: MM/DD/YYYY, DD/MM/YYYY or YYYY-MM-DD. Automatic follows the language.
+• Date fields show and read dates in that order, whatever the Windows language, with a calendar button next to them.
+
+**Français**
+
+Version 1.0.4
+• Choisissez le format de date dans Paramètres › Général : MM/JJ/AAAA, JJ/MM/AAAA ou AAAA-MM-JJ. Automatique suit la langue.
+• Les champs de date affichent et lisent les dates dans cet ordre, quelle que soit la langue de Windows, avec un bouton calendrier à côté.
+
+**العربية**
+
+الإصدار 1.0.4
+• اختر صيغة التاريخ من الإعدادات › عام: MM/DD/YYYY أو DD/MM/YYYY أو YYYY-MM-DD. «تلقائي» يتبع اللغة.
+• حقول التاريخ تعرض التواريخ وتقرؤها بهذا الترتيب مهما كانت لغة Windows، مع زر تقويم بجانبها.
+
 ## What's new in 1.0.3 (paste into "What's new in this version")
 
 **English**

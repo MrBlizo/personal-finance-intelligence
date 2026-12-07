@@ -19,6 +19,7 @@ import { UpdateBanner } from "./TrustPanels";
 import { RatePrompt } from "./RatePrompt";
 import { ThemePref, ThemeRoot } from "./Theme";
 import { I } from "./icons";
+import type { DateFormatPref } from "@/lib/format";
 
 type NavLink = { href: string; label: string; glyph: string };
 type NavGroup = { id: string; label: string; glyph: string; children: NavLink[] };
@@ -52,8 +53,10 @@ const isGroup = (n: NavLink | NavGroup): n is NavGroup => "children" in n;
 /** Every destination, flat (command palette, window titles). */
 export const NAV: NavLink[] = NAV_TREE.flatMap((n) => (isGroup(n) ? n.children : [n]));
 
-type Prefs = { lang: Lang; setLang: (l: Lang) => void };
-const PrefsCtx = createContext<Prefs>({ lang: "en", setLang: () => {} });
+type Prefs = { lang: Lang; setLang: (l: Lang) => void;
+  setDateFormat: (f: DateFormatPref) => void };
+const PrefsCtx = createContext<Prefs>({
+  lang: "en", setLang: () => {}, setDateFormat: () => {} });
 export const usePrefs = () => useContext(PrefsCtx);
 
 const OPEN_KEY = "pfi.nav.open";
@@ -146,6 +149,12 @@ export default function AppFrame({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<ThemePref>("system");
   const [accent, setAccent] = useState("");
   const [setup, setSetup] = useState<{ base: string } | null>(null);
+  // Read by lib/format.ts; pages are drawn again when it changes.
+  const [dateFmt, setDateFmt] = useState<DateFormatPref>("auto");
+  const setDateFormat = (f: DateFormatPref) => {
+    document.documentElement.dataset.dateFormat = f;
+    setDateFmt(f);
+  };
   const changeTheme = (p: ThemePref) => {
     setTheme(p);
     put("/api/settings", { theme: p }).catch(() => {});
@@ -160,6 +169,7 @@ export default function AppFrame({ children }: { children: ReactNode }) {
       .then((s) => {
         setTheme(s.theme || "system");
         setAccent(s.accent_color || "");
+        setDateFormat(s.date_format || "auto");
         setLang((s.language as Lang) || "en");
         if (!s.setup_done) {
           get<{ empty?: boolean }>("/api/info").then((i) => {
@@ -182,13 +192,13 @@ export default function AppFrame({ children }: { children: ReactNode }) {
     return <div className="boot"><Spinner size="medium" /></div>;
   }
   return (
-    <PrefsCtx.Provider value={{ lang, setLang }}>
+    <PrefsCtx.Provider value={{ lang, setLang, setDateFormat }}>
       <I18nProvider lang={lang}>
         <ThemeRoot dir={lang === "ar" ? "rtl" : "ltr"} pref={theme} onChange={changeTheme}
           accent={accent} onAccent={changeAccent}>
           <div className="frame">
             <NavDrawer path={path} />
-            <main className="main"><UpdateBanner /><div key={path} className="page-in">{children}</div></main>
+            <main className="main"><UpdateBanner /><div key={`${path}|${dateFmt}|${lang}`} className="page-in">{children}</div></main>
           </div>
           {setup && <SetupAssistant base={setup.base} lang={lang}
             onLang={(l) => { setLang(l); put("/api/settings", { language: l }).catch(() => {}); }}
