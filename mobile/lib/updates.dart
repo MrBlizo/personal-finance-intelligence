@@ -8,6 +8,9 @@ import 'config.dart';
 import 'state.dart';
 
 const releasesPage = 'https://github.com/MrBlizo/personal-finance-intelligence/releases/latest';
+
+/// Donations (Ko-fi: card or PayPal). They unlock nothing in the app.
+const donatePage = 'https://ko-fi.com/mrblizo';
 const _latestApi = 'https://api.github.com/repos/MrBlizo/personal-finance-intelligence/releases/latest';
 
 /// "1.0.2" -> [1, 0, 2]; anything that is not a number counts as 0.

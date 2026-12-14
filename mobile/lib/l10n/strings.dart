@@ -207,6 +207,9 @@ const _fr = <String, String>{
   'Import a bank statement': 'Importer un relevé bancaire',
   'Import {n} rows': 'Importer {n} lignes',
   'License': 'Licence',
+  'Support Personal Finance': 'Soutenir Personal Finance',
+  'Personal Finance is free and stays free. If it helps you, a tip on Ko-fi helps keep it going. It unlocks nothing: every feature is for everyone.':
+      'Personal Finance est gratuit et le restera. S’il vous est utile, un pourboire sur Ko-fi aide à le faire vivre. Il ne débloque rien : chaque fonction est pour tout le monde.',
   'Lowest spending': 'Dépenses les plus basses',
   'Money in (credit)': 'Entrées (crédit)',
   'Money out (debit)': 'Sorties (débit)',
@@ -483,6 +486,9 @@ const _ar = <String, String>{
   'Import a bank statement': 'استيراد كشف بنكي',
   'Import {n} rows': 'استيراد {n} سطرًا',
   'License': 'الترخيص',
+  'Support Personal Finance': 'ادعم Personal Finance',
+  'Personal Finance is free and stays free. If it helps you, a tip on Ko-fi helps keep it going. It unlocks nothing: every feature is for everyone.':
+      'Personal Finance مجاني وسيبقى مجانيًا. إن كان مفيدًا لك، فإن إكرامية عبر Ko-fi تساعد على استمراره. لا تفتح أي ميزة: كل الميزات متاحة للجميع.',
   'Lowest spending': 'أدنى إنفاق',
   'Money in (credit)': 'الوارد (دائن)',
   'Money out (debit)': 'الصادر (مدين)',

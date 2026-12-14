@@ -12,7 +12,7 @@ import {
   inShell, notifyLanguage, notifyRoute, onShellDownload, onShellNavigate,
   openLastDownload,
 } from "@/lib/shell";
-import { CommandPalette, openPalette } from "./CommandPalette";
+import { CommandPalette, DONATE_URL, openPalette } from "./CommandPalette";
 import { openQuickAdd, QuickAddHotkey } from "./QuickAdd";
 import { SetupAssistant } from "./SetupAssistant";
 import { UpdateBanner } from "./TrustPanels";
@@ -118,6 +118,11 @@ function NavDrawer({ path }: { path: string }) {
             </div>);
         })}
       </nav>
+      <a className="nav-support" href={DONATE_URL} target="_blank" rel="noreferrer"
+        title={t("Support Personal Finance")}>
+        <span className="icon" aria-hidden>{I.volunteerActivism}</span>
+        <span className="nav-label grow">{t("Support Personal Finance")}</span>
+      </a>
     </aside>
   );
 }

@@ -39,6 +39,26 @@ account (Accounts › Add account) and a few transactions (Ctrl+N), or import
 any bank CSV file under Import. First start takes a few seconds while the
 private database is created."
 
+## What's new in 1.0.5 (paste into "What's new in this version")
+
+**English**
+
+Version 1.0.5
+• A "Support Personal Finance" button at the foot of the menu opens Ko-fi, for anyone who wants to leave a tip. It unlocks nothing: every feature stays free for everyone.
+• The Android app has the same option in Settings › About.
+
+**Français**
+
+Version 1.0.5
+• Un bouton « Soutenir Personal Finance » en bas du menu ouvre Ko-fi, pour qui souhaite laisser un pourboire. Il ne débloque rien : toutes les fonctions restent gratuites pour tout le monde.
+• L'application Android propose la même option dans Paramètres › À propos.
+
+**العربية**
+
+الإصدار 1.0.5
+• زر «ادعم Personal Finance» أسفل القائمة يفتح Ko-fi لمن يرغب في ترك إكرامية. لا يفتح أي ميزة: كل الميزات تبقى مجانية للجميع.
+• تطبيق Android يقدّم الخيار نفسه في الإعدادات › حول.
+
 ## What's new in 1.0.4 (paste into "What's new in this version")
 
 **English**

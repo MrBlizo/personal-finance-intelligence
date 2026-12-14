@@ -10,6 +10,9 @@ import { useTheme } from "./Theme";
 import { useT } from "@/lib/i18n";
 
 export const GUIDE_URL = "https://mrblizo.github.io/personal-finance-intelligence/guide.html";
+/** Donations (Ko-fi: card or PayPal, one-time or monthly). They unlock
+ *  nothing; the app stays complete for everyone. */
+export const DONATE_URL = "https://ko-fi.com/mrblizo";
 
 interface Command { id: string; label: string; glyph: string; hint?: string; keywords?: string; run: () => void }
 
@@ -58,6 +61,9 @@ export function CommandPalette() {
     { id: "theme", label: t(dark ? "Switch to light mode" : "Switch to dark mode"), glyph: I.contrast, keywords: "theme neon",
       run: () => setPref(dark ? "light" : "dark") },
     { id: "help", label: t("User guide"), glyph: I.help, keywords: "help how faq", run: () => { window.open(GUIDE_URL, "_blank", "noopener"); } },
+    { id: "donate", label: t("Support Personal Finance"), glyph: I.volunteerActivism,
+      keywords: "donate donation ko-fi tip support coffee",
+      run: () => { window.open(DONATE_URL, "_blank", "noopener"); } },
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [t, dark]);
 
