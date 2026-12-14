@@ -204,6 +204,16 @@ class SettingsPage extends StatelessWidget {
               },
             ),
             ListTile(
+              leading: Icon(Icons.volunteer_activism_rounded,
+                  color: Theme.of(context).colorScheme.primary),
+              title: Text(app.t('Support Personal Finance')),
+              subtitle: Text(app.t(
+                  'Personal Finance is free and stays free. If it helps you, a tip on Ko-fi helps keep it going. It unlocks nothing: every feature is for everyone.')),
+              trailing: const Icon(Icons.open_in_new_rounded),
+              onTap: () => launchUrl(Uri.parse(donatePage),
+                  mode: LaunchMode.externalApplication),
+            ),
+            ListTile(
               leading: const Icon(Icons.gavel_outlined),
               title: Text(app.t('License')),
               subtitle: Text(app.t('Free to use. Personal Finance may not be sold, redistributed or published in changed versions (PolyForm Strict).')),

@@ -5,6 +5,9 @@ sync:** budgets, bank statement import, debt payoff plans and investments,
 with no account and no Personal Finance server.
 [Website and guides](https://mrblizo.github.io/personal-finance-intelligence/)
 
+[![Support on Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/mrblizo)
+[![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Get%20it-0078D4?logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9MZKW4H9F0J5)
+
 A Windows desktop app to track income, expenses, investments and savings
 goals, forecast cash flow and analyse spending. Everything runs and stays on
 your devices: the data lives in one local SQLite file, there is no account
@@ -158,8 +161,8 @@ Double-click **`build.bat`**. It runs the backend tests, builds the screens,
 packages the backend, builds `PFI.exe`, smoke-tests the packaged app and
 creates:
 
-- `dist\PFI-Setup-1.0.4.exe`: installer for direct download;
-- `dist\PFI-1.0.4.0-x64.msix`: package for the Microsoft Store (fill in
+- `dist\PFI-Setup-1.0.5.exe`: installer for direct download;
+- `dist\PFI-1.0.5.0-x64.msix`: package for the Microsoft Store (fill in
   `packaging\store.json` with the identity from Partner Center first).
 
 Progress: `dist\build.log`; result: `dist\build-status.txt`. Options:
@@ -198,6 +201,15 @@ Bug reports and ideas are welcome as
 [issues](https://github.com/MrBlizo/personal-finance-intelligence/issues).
 Code contributions are not accepted for now; see
 [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Support Personal Finance
+
+Personal Finance is free and stays free: no ads, no account, no paid tier.
+If it saves you time or money, you can
+[buy me a coffee on Ko-fi](https://ko-fi.com/mrblizo) (card or PayPal,
+no account needed). A donation unlocks nothing; every feature is for
+everyone. Starring the repository, rating the app in the Microsoft Store
+and reporting bugs help just as much.
 
 ## License
 

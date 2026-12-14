@@ -608,3 +608,27 @@ body {
 .date-bad { outline: 2px solid var(--colorPaletteRedBorder2); outline-offset: 1px;
   animation: nudge .42s ease-in-out 1; }
 @media (prefers-reduced-motion: reduce) { .date-bad { animation: none; } }
+
+/* Support (donation) link at the foot of the menu: a soft pink pill,
+   never in the way. */
+.nav-support {
+  margin-top: auto; display: flex; align-items: center; gap: 12px;
+  min-height: 48px; padding: 0 16px; border-radius: 999px;
+  background: color-mix(in srgb, var(--c-pink) 70%, transparent);
+  color: var(--on-pink); text-decoration: none; font-weight: 600; font-size: 14px;
+  white-space: nowrap; overflow: hidden;
+  transition: transform .16s var(--spring), background-color .2s;
+}
+.nav-support:hover { background: var(--c-pink); transform: translateY(-1px); }
+.nav-support:active { transform: scale(.97); }
+.nav-support:focus-visible { outline: 2px solid var(--md-sys-color-primary); outline-offset: 2px; }
+.nav-support .icon { font-size: 22px; }
+.nav-support .nav-label { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1000px) {
+  .nav-support { width: 56px; min-height: 40px; padding: 0; justify-content: center;
+    flex-direction: row; }
+  .nav-support .nav-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-support, .nav-support:hover, .nav-support:active { transform: none; transition: none; }
+}
